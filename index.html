@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caci.days</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ===== COLORES: cambia estos y cambia todo ===== */
+:root {
+  --rosa:    #ffc2e0;
+  --celeste: #bfe6ff;
+  --morado:  #d6c4ff;
+  --blanco:  #ffffff;
+  --tinta:   #46298c;   /* texto y bordes */
+  --enlace:  #a3246f;
+}
+/* ===== COLORES DE NOCHE ===== */
+:root[data-modo="noche"] {
+  color-scheme: dark;
+  --rosa:    #7d3f73;
+  --celeste: #2f5688;
+  --morado:  #55419c;
+  --blanco:  #2a2152;   /* fondo de las ventanas */
+  --tinta:   #e2d8ff;   /* texto y bordes */
+  --enlace:  #ffb3dc;
+}
+:root[data-modo="noche"] body { background-color: #1d1740; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABQBAMAAAAUzG2mAAAAGFBMVEX/////87i/5v//wuC5qPA1K2YrI1YdF0CG8rq8AAABQ0lEQVR4Xu2Xyw0CMQxEzfK7QgtUQAmUQAmUwI02KIESKIESqGBFB5xZQEKbhE82duyRFoQEc0PkxYk9saGzIkwFtpz+gEl6WvfxPjowjYGe/1gS0QQ9UllTqvyRwlILIdxhI0ZywGPn8uAXVlUeSDQYgAAtRMCldXIM33dGapZ8Hcbquof0Sjf0LmAHHulyAYFe8Ki9a8zACC96V5YyhbsqRU+O1NUBbc9YBal7JgCmNtPaaHlBmQiNlqcDvNq8QwsR1vb34HQ6gcBwCAK0RAHgTbMPaCskUnLr+QwC/T4I0DwCeK9mfv7wXqX7nJaUzm+DW+P5nQeY+W2IINWBUTK/P+Kl52hhxM3vLMDN73azxOl7I0juTxXuILlfBOxis1T3UEkc4HooArgeigCuh7Lao3+apjYgKpLFS1GRLECknwRu2P0osZclXDoAAAAASUVORK5CYII=); }
+:root[data-modo="noche"] :is(nav a, #modo) { --brillo: #ffffff30; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--tinta); font: 1.4rem/1.35 VT323, "Courier New", monospace;
+  background: #c9eaff url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABQAgMAAACbjJgGAAAADFBMVEX////J6v//2ezj3P87bYfEAAAAtklEQVR4XmMMZcAOmHCIDyuJ1aux+BLicywyTAwMvxkYGDZg6EEOqwPIskwQ1b8PMDD8/4AmAQOMAjgkGBzQJOL/////F0UQBBhpG4Ng+7AkBoizsUhAPIot+YCDBpsEGIxK4E1XKGBIhlUDDg8yKeCQ+PcAU4Ly1A7P85iBCM3zaBKIPE9ssMPyPDmJGs2DrAEMDP/X0CGfD6o8iFKIIgU7aiGKJIFaiCJHFGp5SWwMIsAQ0wEAh2EgjOd49NMAAAAASUVORK5CYII=) 0 0/384px 320px; image-rendering: pixelated; /* nubes */
+}
+h1, h2, h3, nav a, #modo, .aviso, .carpetas b { font-family: "Pixelify Sans", "Courier New", monospace; font-weight: 600; }
+h1, h2, h3 { line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); text-shadow: 4px 4px 0 var(--rosa); margin-bottom: 1rem; }
+h2 { font-size: 1.8rem; margin: .1rem 0 .6rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: var(--enlace); }
+img { max-width: 100%; height: auto; image-rendering: auto; }
+.todo { max-width: 1040px; margin: auto; padding: 2rem 1rem; }
+
+/* Ventana pixelada: borde hecho con sombras, sin esquinas */
+.hoja {
+  scroll-margin-top: 1rem;
+  background: var(--blanco); padding: 0 1.3rem .6rem; margin: 4px;
+  box-shadow: 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta), 8px 8px 0 #4b357840;
+}
+/* Barra de arriba de cada ventana, con corazón */
+.hoja::before {
+  content: ""; display: block; height: 36px; margin: 0 -1.3rem 1.1rem; border-bottom: 4px solid var(--tinta);
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAUklEQVR4XmNgYGBgiHJu+w/C6GwWkOBsHxuQOAMDAyqbCSTEVWALlkIoggCw5LcJh6FcVMC0bG8VY+qWIyiiID5IHC4Isvtr/yG4wzAAzMUwAABvHyVJ0Tef/QAAAABJRU5ErkJggg==) 10px 6px/21px 21px no-repeat, var(--rosa);
+}
+.hoja:nth-of-type(3n+2)::before { background-color: var(--morado); }
+.hoja:nth-of-type(3n)::before { background-color: var(--celeste); }
+
+/* Portada */
+header { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0 1.5rem; align-items: center; }
+header.hoja::before { grid-column: 1 / -1; }
+header img { width: 100%; display: block; border: 4px solid var(--tinta); margin-bottom: 1rem; }
+
+/* Menú: botones de consola */
+nav { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.8rem 4px 2rem; }
+nav a, #modo {
+  padding: .55rem 1rem; font-size: 1.15rem; color: var(--tinta); text-decoration: none; background: var(--rosa);
+  box-shadow: inset -4px -4px 0 #4b357833, inset 4px 4px 0 var(--brillo, #ffffffb0), 0 -4px 0 var(--tinta), 0 4px 0 var(--tinta), -4px 0 0 var(--tinta), 4px 0 0 var(--tinta);
+}
+nav a:nth-child(3n+2) { background: var(--morado); }
+nav a:nth-child(3n) { background: var(--celeste); }
+#modo { margin-left: auto; border: 0; border-radius: 0; line-height: inherit; cursor: pointer; }
+:is(nav a, #modo):is(:hover, :focus-visible) { background: var(--blanco); }
+:is(nav a, #modo):active { transform: translateY(4px); }
+
+/* Entradas a la izquierda, notas a la derecha */
+.columnas { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 2rem; align-items: start; }
+main, aside { display: grid; gap: 2rem; }
+.foto { display: block; width: 100%; border: 4px solid var(--tinta); margin-bottom: .7rem; }
+aside h3 { margin-bottom: .5rem; }
+aside ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+aside li::before { content: "> "; }
+/* Carpetas de categorías */
+.carpetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 4px 4px 1rem; }
+.carpetas a { display: flex; gap: .9rem; align-items: center; padding: .8rem; color: var(--tinta); text-decoration: none; background: var(--rosa); border: 4px solid var(--tinta); }
+.carpetas a:nth-child(3n+2) { background: var(--morado); }
+.carpetas a:nth-child(3n) { background: var(--celeste); }
+.carpetas a:hover, .carpetas a:focus-visible, .carpetas a.activa { background: var(--blanco); }
+.carpetas a:last-child { grid-column: 1 / -1; }
+.carpetas small { display: block; font-size: 1.15rem; line-height: 1.1; }
+.icono { flex: none; width: 104px; height: 104px; background: #fff center/contain no-repeat; border: 4px solid var(--tinta); image-rendering: auto; }
+.i-gamers { background-image: url(icono-gamers.png); }
+.i-robotica { background-image: url(icono-robotica.png); }
+.i-tech { background-image: url(icono-tech.png); }
+.i-hobbies { background-image: url(icono-hobbies.png); }
+.i-movies { background-image: url(icono-movies.png); }
+.i-skincare { background-image: url(icono-skincare.png); }
+.i-ando { background-image: url(icono-ando.png); }
+
+/* Entradas */
+[hidden] { display: none !important; }
+.filtro { margin: 0 4px; background: var(--blanco); padding: .5rem 1rem; }
+.etiqueta { float: right; }
+
+/* En qué ando */
+.ando { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 1.8rem; }
+.ando h3 { margin-bottom: .4rem; }
+#en-que-ando { margin-top: 2rem; }
+
+/* Botones, buscador y corazones de las entradas */
+.boton { font: 600 1.1rem "Pixelify Sans", "Courier New", monospace; color: var(--tinta); background: var(--morado); border: 4px solid var(--tinta); border-radius: 0; padding: .5rem .8rem; min-height: 44px; cursor: pointer; }
+.boton:hover, .boton:focus-visible { background: var(--celeste); }
+.boton[aria-pressed="true"] { background: var(--rosa); }
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .8rem; }
+.gusta { margin-bottom: .8rem; }
+.gusta::before { content: ""; display: inline-block; width: 21px; height: 21px; margin-right: .5rem; vertical-align: -3px; background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAUklEQVR4XmNgYGBgiHJu+w/C6GwWkOBsHxuQOAMDAyqbCSTEVWALlkIoggCw5LcJh6FcVMC0bG8VY+qWIyiiID5IHC4Isvtr/yG4wzAAzMUwAABvHyVJ0Tef/QAAAABJRU5ErkJggg==) center/contain; filter: grayscale(1); opacity: .6; }
+.gusta[aria-pressed="true"]::before { filter: none; opacity: 1; }
+#buscar { display: block; width: 100%; min-height: 48px; font: inherit; color: var(--tinta); background: var(--blanco); border: 4px solid var(--tinta); border-radius: 0; padding: .3rem .7rem; margin: .3rem 0; }
+#buscar::placeholder { color: var(--tinta); opacity: .75; }
+
+/* Minijuego */
+.marcador { display: flex; flex-wrap: wrap; gap: .3rem 2rem; margin-bottom: .6rem; }
+#cancha { position: relative; height: 300px; overflow: hidden; border: 4px solid var(--tinta); background: var(--celeste); display: grid; place-items: center; }
+.corazon { position: absolute; width: 56px; height: 56px; padding: 0; border: 0; cursor: pointer; touch-action: manipulation; background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAUklEQVR4XmNgYGBgiHJu+w/C6GwWkOBsHxuQOAMDAyqbCSTEVWALlkIoggCw5LcJh6FcVMC0bG8VY+qWIyiiID5IHC4Isvtr/yG4wzAAzMUwAABvHyVJ0Tef/QAAAABJRU5ErkJggg==) center/49px no-repeat; }
+
+/* Cierre */
+.cierre { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 1.8rem; align-items: center; text-align: center; }
+.cierre::before { grid-column: 1 / -1; }
+.cierre p { margin-inline: auto; }
+
+.aviso { display: inline-block; margin: 0 0 .6rem; padding: .1rem .6rem; background: var(--morado); font-size: 1rem; }
+footer { text-align: center; padding-top: 2rem; }
+footer span { background: var(--blanco); padding: .3rem 1rem; }
+
+@media (max-width: 760px) { header, .columnas { grid-template-columns: minmax(0, 1fr); } .carpetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cierre { grid-template-columns: minmax(0, 1fr); } .cierre .foto { max-width: 260px; margin-inline: auto; } }
+@media (max-width: 560px) { .carpetas { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+/* Usa lo que eligió la visita; si es primera vez, sigue el modo de su celular o computador */
+let guardado = null;
+try { guardado = localStorage.getItem("modo"); } catch {}
+document.documentElement.dataset.modo = guardado || (matchMedia("(prefers-color-scheme: dark)").matches ? "noche" : "dia");
+</script>
+</head>
+<body>
+<div class="todo" id="inicio">
+
+  <header class="hoja">
+    <div>
+      <h1>Caci.days</h1>
+      <p>Hola, qué bueno que llegaste. Aquí escribo sobre juegos, robótica, tecnología, papelería y lo que me va pasando.</p>
+    </div>
+    <!-- Imagen de la portada: para cambiarla, sube otra con el mismo nombre -->
+    <img src="portada.jpg" alt="Collage pixel art de una chica de pelo largo con un lazo, corazones, una gatita y una consola">
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#entradas">Entradas</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#juego">Jugar</a>
+    <a href="#en-que-ando">En qué ando</a>
+    <button id="modo" type="button">Modo noche</button>
+  </nav>
+
+  <!-- ===== CATEGORÍAS ===== -->
+  <section class="hoja" id="categorias" style="margin-bottom: 2rem">
+    <h2>Categorías</h2>
+    <div class="carpetas">
+      <a href="#gamers"><span class="icono i-gamers"></span><span><b>Gamers</b><small>Stardew Valley, Core Keeper, Terraria, LoL</small></span></a>
+      <a href="#robotica"><span class="icono i-robotica"></span><span><b>Robótica</b><small>Proyectos, sensores, circuitos</small></span></a>
+      <a href="#tech"><span class="icono i-tech"></span><span><b>Tech</b><small>Voluntariados, certificaciones, experiencias</small></span></a>
+      <a href="#hobbies"><span class="icono i-hobbies"></span><span><b>Hobbies</b><small>Juegos de mesa, modelado 3D, Pokémon</small></span></a>
+      <a href="#movies"><span class="icono i-movies"></span><span><b>Movies</b><small>Películas y series</small></span></a>
+      <a href="#skincare"><span class="icono i-skincare"></span><span><b>Skincare</b><small>Rutinas, productos, autocuidado</small></span></a>
+      <a href="#en-que-ando"><span class="icono i-ando"></span><span><b>En qué ando</b><small>Blog, Instagram, YouTube</small></span></a>
+    </div>
+  </section>
+
+  <div class="columnas">
+    <main id="entradas">
+      <div class="filtro">
+        <label for="buscar">Buscar en el blog</label>
+        <input id="buscar" type="search" placeholder="Ej: Stardew, robot, rutina">
+      </div>
+      <p class="filtro" id="nada" hidden>No encontré entradas con eso. Prueba con otra palabra.</p>
+      <p class="filtro" id="filtro" hidden>Viendo: <b id="nombre-cat"></b>. <a href="#entradas">Ver todas</a></p>
+
+      <!-- ===== ENTRADA: copia desde aquí. En data-cat va la categoría: gamers, robotica, tech, hobbies, movies o skincare ===== -->
+      <article class="hoja" data-cat="gamers">
+        <span class="aviso etiqueta">Gamers</span>
+        <time datetime="2026-12-22">22 de diciembre de 2026</time>
+        <h2>Mi granja en Stardew Valley</h2>
+        <p>Texto de ejemplo: cuenta cómo va tu granja, en qué año vas y qué estás cultivando.</p>
+      </article>
+      <!-- ===== ...hasta aquí, y pégala arriba para publicar otra ===== -->
+
+      <article class="hoja" data-cat="robotica">
+        <span class="aviso etiqueta">Robótica</span>
+        <time datetime="2026-12-21">21 de diciembre de 2026</time>
+        <h2>Mi primer proyecto de robótica</h2>
+        <p>Texto de ejemplo: qué quieres armar, qué piezas usaste y qué aprendiste.</p>
+      </article>
+
+      <article class="hoja" data-cat="tech">
+        <span class="aviso etiqueta">Tech</span>
+        <time datetime="2026-12-20">20 de diciembre de 2026</time>
+        <h2>Mis experiencias tech</h2>
+        <p>Texto de ejemplo: aquí puedes contar tu voluntariado en AWS Students, la hackathon del EtMday y las certificaciones que saques.</p>
+      </article>
+
+      <article class="hoja" data-cat="hobbies">
+        <span class="aviso etiqueta">Hobbies</span>
+        <time datetime="2026-12-19">19 de diciembre de 2026</time>
+        <h2>Tarde de juegos de mesa</h2>
+        <p>Texto de ejemplo: qué jugaron, quién ganó y si lo recomiendas.</p>
+      </article>
+
+      <article class="hoja" data-cat="movies">
+        <span class="aviso etiqueta">Movies</span>
+        <time datetime="2026-12-18">18 de diciembre de 2026</time>
+        <h2>Lo último que vi</h2>
+        <p>Texto de ejemplo: de qué trata, qué te pareció y cuántos corazones le das.</p>
+      </article>
+
+      <article class="hoja" data-cat="skincare">
+        <span class="aviso etiqueta">Skincare</span>
+        <time datetime="2026-12-17">17 de diciembre de 2026</time>
+        <h2>Mi rutina de cuidado</h2>
+        <p>Texto de ejemplo: qué productos usas, en qué orden y cuáles volverías a comprar.</p>
+      </article>
+
+    </main>
+
+    <aside>
+      <section class="hoja" id="sobre-mi">
+        <h3>Sobre mí</h3>
+        <img class="foto" src="yo.jpg" alt="Retrato pixel art guiñando un ojo">
+        <p>Soy Caci. Me gustan el journaling, la papelería, los juegos y la tecnología.</p>
+      </section>
+      <section class="hoja">
+        <h3>Estoy viendo</h3>
+        <ul><li>Una serie</li><li>Un libro</li><li>Un disco</li></ul>
+      </section>
+
+      <!-- ===== ÁNIMO: los mensajes se cambian abajo, en el script, donde dice "animos" ===== -->
+      <section class="hoja" id="animo">
+        <h3>¿Cómo estás hoy?</h3>
+        <img class="foto" id="animo-img" src="feliz.jpg" alt="Caci en pixel art">
+        <p id="animo-texto" aria-live="polite">Elige una carita y te respondo.</p>
+        <div class="botones" id="animo-botones"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ===== EN QUÉ ANDO ===== -->
+  <section class="hoja" id="en-que-ando">
+    <h2>En qué ando</h2>
+    <div class="ando">
+      <div>
+        <h3>Mi otro blog</h3>
+        <span class="aviso">En construcción</span>
+        <p>Estoy armando otro blog. Pronto dejo el enlace para que vayas a mirar.</p>
+        <!-- Cuando tengas la dirección, borra esta línea y la de abajo que cierra el comentario
+        <p><a href="https://DIRECCION-DE-TU-BLOG">Ir a mirar</a></p>
+        -->
+      </div>
+      <div>
+        <h3>Instagram</h3>
+        <p>Fotos y cosas del día a día en <a href="https://www.instagram.com/caci.day/">@caci.day</a>.</p>
+      </div>
+      <div>
+        <h3>YouTube</h3>
+        <span class="aviso">Pronto</span>
+        <p>Aquí voy a dejar mis videos.</p>
+        <!-- Cuando tengas el canal, borra esta línea y la de abajo que cierra el comentario
+        <p><a href="https://www.youtube.com/@TU-CANAL">Ver el canal</a></p>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MINIJUEGO ===== -->
+  <section class="hoja" id="juego" style="margin-top: 2rem">
+    <h2>Atrapa los corazones</h2>
+    <p>Tienes 20 segundos. Toca todos los que puedas.</p>
+    <div class="marcador"><span>Puntos: <b id="puntos">0</b></span> <span>Tiempo: <b id="tiempo">20</b></span> <span>Tu récord: <b id="record">0</b></span></div>
+    <div id="cancha"><button class="boton" id="jugar" type="button">Jugar</button></div>
+    <p id="resultado" aria-live="polite"></p>
+  </section>
+
+  <!-- ===== CIERRE ===== -->
+  <section class="hoja cierre">
+    <div>
+      <h2>¿Qué te gustaría ver?</h2>
+      <p>Mándame tus ideas por <a href="https://www.instagram.com/caci.day/">mensaje en Instagram</a>. También estoy en <a href="https://github.com/CamilaAgnes">GitHub</a>.</p>
+      <p>¡Gracias por pasar!</p>
+    </div>
+    <img class="foto" src="paz.jpg" alt="Retrato pixel art haciendo el signo de la paz con las dos manos">
+  </section>
+
+  <footer><span>Hecho a mano, con cariño</span></footer>
+</div>
+<script>
+/* Botón de día y noche */
+const raiz = document.documentElement, boton = document.getElementById("modo");
+const texto = () => boton.textContent = raiz.dataset.modo === "noche" ? "Modo día" : "Modo noche";
+boton.onclick = () => {
+  raiz.dataset.modo = raiz.dataset.modo === "noche" ? "dia" : "noche";
+  try { localStorage.setItem("modo", raiz.dataset.modo); } catch {}
+  texto();
+};
+texto();
+
+/* Guarda cosas en el navegador de cada visita */
+const leer = (k, si) => { try { return JSON.parse(localStorage.getItem(k)) ?? si; } catch { return si; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const id = x => document.getElementById(x);
+
+/* Categorías y buscador */
+const carpetas = [...document.querySelectorAll(".carpetas a")], entradas = [...document.querySelectorAll("article[data-cat]")];
+const simple = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // ignora tildes y mayúsculas
+let elegida = null;
+function mostrar() {
+  const busca = simple(id("buscar").value.trim());
+  entradas.forEach(e => e.hidden = !((!elegida || "#" + e.dataset.cat === elegida.hash) && simple(e.textContent).includes(busca)));
+  carpetas.forEach(c => c.classList.toggle("activa", c === elegida));
+  id("filtro").hidden = !elegida;
+  if (elegida) id("nombre-cat").textContent = elegida.querySelector("b").textContent;
+  id("nada").hidden = entradas.some(e => !e.hidden);
+}
+function cambiarCategoria() {
+  const h = location.hash, carpeta = carpetas.find(c => c.hash === h && h !== "#en-que-ando");
+  if (!carpeta && h && h !== "#entradas") return;   // otro enlace del menú: no cambia el filtro
+  elegida = carpeta || null;
+  mostrar();
+  if (carpeta) id("entradas").scrollIntoView();
+}
+id("buscar").oninput = mostrar;
+addEventListener("hashchange", cambiarCategoria);
+
+/* Botón "Me gusta": se agrega solo a cada entrada */
+const gustos = new Set(leer("gustos", []));
+entradas.forEach(e => {
+  const titulo = e.querySelector("h2").textContent, b = document.createElement("button");
+  b.type = "button"; b.className = "boton gusta";
+  const pintar = () => { b.setAttribute("aria-pressed", gustos.has(titulo)); b.textContent = "Me gusta"; };
+  b.onclick = () => { gustos.has(titulo) ? gustos.delete(titulo) : gustos.add(titulo); guardar("gustos", [...gustos]); pintar(); };
+  pintar(); e.append(b);
+});
+cambiarCategoria();
+
+/* Ánimo: nombre del botón, imagen y respuesta */
+const animos = [
+  ["Feliz", "feliz.jpg", "¡Qué bueno! Anótalo en tu diario para acordarte después."],
+  ["En calma", "paz.jpg", "Qué rico. Disfruta ese ratito sin apuro."],
+  ["Pensando", "pensando.jpg", "A veces escribirlo ayuda a ordenar las ideas."],
+  ["¡Wow!", "sorpresa.jpg", "¿Qué pasó? Cuéntame por Instagram."]
+];
+animos.forEach(([nombre, imagen, texto]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "boton"; b.textContent = nombre; b.setAttribute("aria-pressed", false);
+  b.onclick = () => {
+    id("animo-img").src = imagen; id("animo-texto").textContent = texto;
+    [...id("animo-botones").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  };
+  id("animo-botones").append(b);
+});
+
+/* Minijuego */
+let puntos = 0;
+id("record").textContent = leer("record", 0);
+id("jugar").onclick = () => {
+  const cancha = id("cancha"), fin = Date.now() + 20000;
+  puntos = 0; id("puntos").textContent = 0; id("resultado").textContent = ""; id("jugar").hidden = true;
+  const mover = c => { c.style.left = Math.random() * (cancha.clientWidth - 56) + "px"; c.style.top = Math.random() * (cancha.clientHeight - 56) + "px"; };
+  const corazones = [1, 2, 3].map(() => {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "corazon"; c.setAttribute("aria-label", "Corazón");
+    c.onclick = () => { id("puntos").textContent = ++puntos; mover(c); };
+    cancha.append(c); mover(c); return c;
+  });
+  const salto = setInterval(() => mover(corazones[Math.floor(Math.random() * 3)]), 600);
+  const reloj = setInterval(() => {
+    const queda = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+    id("tiempo").textContent = queda;
+    if (queda) return;
+    clearInterval(reloj); clearInterval(salto); corazones.forEach(c => c.remove());
+    const nuevo = puntos > leer("record", 0);
+    if (nuevo) { guardar("record", puntos); id("record").textContent = puntos; }
+    id("resultado").textContent = `Atrapaste ${puntos} ${puntos === 1 ? "corazón" : "corazones"}.` + (nuevo ? " ¡Nuevo récord!" : "");
+    id("jugar").textContent = "Jugar otra vez"; id("jugar").hidden = false; id("tiempo").textContent = 20;
+  }, 200);
+};
+</script>
+</body>
+</html>
